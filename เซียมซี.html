@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Hello World!</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html>
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>เซียมซีออนไลน์ - กระบอกเขย่าไม้หล่น</title>
+  <style>
+    :root{
+      --bg1:#fff2db;
+      --bg2:#ffe2b0;
+      --wood:#d39b5f;
+      --wood2:#b8783e;
+      --ink:#2b2b2b;
+      --accent:#ff8f00;
+      --shadow: rgba(0,0,0,.18);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      background: radial-gradient(1200px 800px at 20% 15%, var(--bg2), var(--bg1));
+      font-family: system-ui, -apple-system, Segoe UI, Tahoma, Arial, sans-serif;
+      color: var(--ink);
+      padding: 28px 14px;
+    }
+
+    .card{
+      width:min(520px, 95vw);
+      background: rgba(255,255,255,.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 22px;
+      box-shadow: 0 14px 40px var(--shadow);
+      padding: 22px 18px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .title{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 10px;
+    }
+    h1{
+      font-size: 22px;
+      margin:0;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin: 6px 0 0;
+      font-size: 13px;
+      opacity: .8;
+      line-height: 1.35;
+    }
+
+    .pill{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,143,0,.12);
+      border: 1px solid rgba(255,143,0,.25);
+      white-space: nowrap;
+      height: fit-content;
+    }
+
+    /* stage */
+    .stage{
+      margin-top: 14px;
+      display:grid;
+      place-items:center;
+      padding: 14px 0 10px;
+    }
+
+    /* cylinder wrapper */
+    .cylinder-wrap{
+      width: 220px;
+      height: 300px;
+      position: relative;
+      filter: drop-shadow(0 16px 20px rgba(0,0,0,.12));
+    }
+
+    /* cylinder body */
+    .cylinder{
+      position:absolute;
+      left:50%;
+      top: 20px;
+      transform: translateX(-50%);
+      width: 170px;
+      height: 240px;
+      border-radius: 85px/26px;
+      background: linear-gradient(90deg, #b46d34 0%, #d28c4e 18%, #e7b06d 50%, #c57b3f 78%, #a95d2b 100%);
+      border: 1px solid rgba(0,0,0,.08);
+      overflow: hidden;
+    }
+
+    /* top rim */
+    .rim{
+      position:absolute;
+      left:50%;
+      top: 0px;
+      transform: translateX(-50%);
+      width: 190px;
+      height: 54px;
+      border-radius: 95px/27px;
+      background: linear-gradient(#f2c27f, #c17b3f);
+      border: 1px solid rgba(0,0,0,.1);
+      box-shadow: inset 0 10px 18px rgba(255,255,255,.25);
+    }
+    .rim:after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top: 10px;
+      transform: translateX(-50%);
+      width: 160px;
+      height: 34px;
+      border-radius: 80px/17px;
+      background: radial-gradient(circle at 50% 35%, rgba(0,0,0,.14), rgba(0,0,0,.25));
+      opacity:.55;
+    }
+
+    /* bottom base */
+    .base{
+      position:absolute;
+      left:50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: 190px;
+      height: 58px;
+      border-radius: 95px/28px;
+      background: linear-gradient(#c27a3f, #8a4a21);
+      border: 1px solid rgba(0,0,0,.1);
+      box-shadow: inset 0 10px 18px rgba(255,255,255,.12);
+      z-index: 1;
+    }
+
+    /* mouth opening (where stick falls out) */
+    .mouth{
+      position:absolute;
+      left: 50%;
+      top: 38px;
+      transform: translateX(-50%);
+      width: 86px;
+      height: 26px;
+      border-radius: 45px/14px;
+      background: radial-gradient(circle at 50% 30%, rgba(255,255,255,.22), rgba(0,0,0,.25));
+      border: 1px solid rgba(0,0,0,.14);
+      z-index: 6;
+    }
+
+    /* label on cylinder */
+    .label{
+      position:absolute;
+      left:50%;
+      top: 105px;
+      transform: translateX(-50%);
+      width: 118px;
+      height: 58px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.22);
+      border: 1px solid rgba(255,255,255,.35);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.06);
+      display:grid;
+      place-items:center;
+      z-index: 2;
+    }
+    .label span{
+      font-weight: 700;
+      letter-spacing: 2px;
+      opacity: .9;
+    }
+
+    /* sticks inside cylinder (visual only) */
+    .stick-pack{
+      position:absolute;
+      left:50%;
+      top: 64px;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 170px;
+      z-index: 0;
+      opacity:.9;
+    }
+    .stick-pack i{
+      position:absolute;
+      bottom: 0;
+      width: 10px;
+      height: 150px;
+      border-radius: 6px;
+      background: linear-gradient(var(--wood), var(--wood2));
+      border: 1px solid rgba(0,0,0,.06);
+      transform-origin: bottom center;
+      filter: blur(.0px);
+    }
+    /* place a few */
+    .stick-pack i:nth-child(1){ left: 6px;  transform: rotate(-10deg); height: 145px; }
+    .stick-pack i:nth-child(2){ left: 22px; transform: rotate(6deg);   height: 158px; }
+    .stick-pack i:nth-child(3){ left: 40px; transform: rotate(-4deg);  height: 152px; }
+    .stick-pack i:nth-child(4){ left: 58px; transform: rotate(8deg);   height: 160px; }
+    .stick-pack i:nth-child(5){ left: 76px; transform: rotate(-7deg);  height: 150px; }
+    .stick-pack i:nth-child(6){ left: 94px; transform: rotate(4deg);   height: 148px; }
+
+    /* the falling stick */
+    .fall-stick{
+      position:absolute;
+      left:50%;
+      top: 52px; /* start near mouth */
+      transform: translateX(-50%) translateY(-30px) rotate(10deg);
+      width: 18px;
+      height: 190px;
+      border-radius: 10px;
+      background: linear-gradient(var(--wood), var(--wood2));
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 10px 18px rgba(0,0,0,.18);
+      z-index: 7;
+      opacity: 0;
+    }
+    .fall-stick:after{
+      /* number plate */
+      content: attr(data-no);
+      position:absolute;
+      left:50%;
+      top: 20px;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(0,0,0,.12);
+      display:grid;
+      place-items:center;
+      font-weight: 800;
+      color: #1f1f1f;
+    }
+
+    /* controls */
+    .controls{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    button{
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 16px;
+      cursor:pointer;
+      transition: transform .08s ease, filter .2s ease;
+    }
+    button:active{ transform: translateY(1px) scale(.99); }
+
+    .btn-main{
+      background: linear-gradient(180deg, #ffb300, var(--accent));
+      color: white;
+      box-shadow: 0 10px 18px rgba(255,143,0,.28);
+      min-width: 170px;
+      font-weight: 700;
+    }
+    .btn-ghost{
+      background: rgba(0,0,0,.05);
+      color: #333;
+      border: 1px solid rgba(0,0,0,.08);
+      min-width: 140px;
+    }
+    .result{
+      text-align:center;
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing:.3px;
+    }
+    .hint{
+      text-align:center;
+      margin-top: 6px;
+      font-size: 13px;
+      opacity: .75;
+    }
+
+    /* shake animation */
+    .shaking .cylinder-wrap{
+      animation: shake 0.9s ease-in-out infinite;
+      transform-origin: 50% 70%;
+    }
+    @keyframes shake{
+      0%   { transform: rotate(0deg) translate(0,0); }
+      15%  { transform: rotate(-5deg) translate(-2px, 1px); }
+      30%  { transform: rotate(6deg) translate(3px, -1px); }
+      45%  { transform: rotate(-6deg) translate(-3px, -1px); }
+      60%  { transform: rotate(5deg) translate(2px, 1px); }
+      75%  { transform: rotate(-3deg) translate(-1px, 0px); }
+      100% { transform: rotate(0deg) translate(0,0); }
+    }
+
+    /* falling animation (triggered by class on stick) */
+    .drop{
+      opacity: 1;
+      animation: drop 1.05s cubic-bezier(.2,.8,.2,1) forwards;
+    }
+    @keyframes drop{
+      0%   { transform: translateX(-50%) translateY(-30px) rotate(12deg); }
+      35%  { transform: translateX(-50%) translateY(40px) rotate(18deg); }
+      70%  { transform: translateX(-50%) translateY(145px) rotate(8deg); }
+      100% { transform: translateX(-50%) translateY(190px) rotate(2deg); }
+    }
+
+    /* little bounce at the end (optional) */
+    .drop-bounce{
+      animation: bounce 0.35s ease-out 1 forwards;
+    }
+    @keyframes bounce{
+      0%   { transform: translateX(-50%) translateY(190px) rotate(2deg); }
+      50%  { transform: translateX(-50%) translateY(178px) rotate(3deg); }
+      100% { transform: translateX(-50%) translateY(190px) rotate(2deg); }
+    }
+
+    /* disable button while running */
+    .disabled{
+      opacity: .6;
+      pointer-events: none;
+      filter: grayscale(.1);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="app">
+    <div class="title">
+      <div>
+        <h1>🎋 เขย่าเซียมซีดูดวงกันเถอะ</h1>
+        <p class="sub">กด “เขย่า” เพื่อให้กระบอกสั่น ๆ แล้วไม้เซียมซีจะหล่นออกมาพร้อมเลข 1–12</p>
+      </div>
+      <div class="pill">สุ่ม 12 หมายเลข</div>
+    </div>
+
+    <div class="stage">
+      <div class="cylinder-wrap" aria-label="กระบอกเซียมซี">
+        <div class="rim"></div>
+        <div class="mouth"></div>
+
+        <div class="cylinder">
+          <div class="stick-pack" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="label"><span>KUNALAI</span></div>
+        </div>
+
+        <div class="base"></div>
+
+        <!-- stick that drops out -->
+        <div class="fall-stick" id="fallStick" data-no=""></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-main" id="btnShake">เขย่าเซียมซี</button>
+        <button class="btn-ghost" id="btnReset">รีเซ็ต</button>
+      </div>
+
+      <div class="result" id="result">เลขที่ได้: -</div>
+      <div class="hint" id="hint">Tip: เขย่าได้ครั้งละ 1 ไม้ — ถ้าจะสุ่มใหม่ให้กดรีเซ็ต</div>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL = 12;
+
+    const app = document.getElementById('app');
+    const btnShake = document.getElementById('btnShake');
+    const btnReset = document.getElementById('btnReset');
+    const result = document.getElementById('result');
+    const hint = document.getElementById('hint');
+    const fallStick = document.getElementById('fallStick');
+
+    let running = false;
+    let hasDropped = false;
+
+    function rand1to12(){
+      return Math.floor(Math.random() * TOTAL) + 1;
+    }
+
+    function setDisabled(disabled){
+      if(disabled){
+        btnShake.classList.add('disabled');
+        btnReset.classList.add('disabled');
+      }else{
+        btnShake.classList.remove('disabled');
+        btnReset.classList.remove('disabled');
+      }
+    }
+
+    function reset(){
+      running = false;
+      hasDropped = false;
+      app.classList.remove('shaking');
+
+      fallStick.classList.remove('drop','drop-bounce');
+      fallStick.style.opacity = 0;
+      fallStick.dataset.no = "";
+
+      result.textContent = "เลขที่ได้: -";
+      hint.textContent = "Tip: เขย่าได้ครั้งละ 1 ไม้ — ถ้าจะสุ่มใหม่ให้กดรีเซ็ต";
+      setDisabled(false);
+    }
+
+    async function shakeAndDrop(){
+      if(running) return;
+      if(hasDropped){
+        hint.textContent = "มีไม้หล่นแล้ว 🙂 กดรีเซ็ตก่อนเพื่อสุ่มใหม่";
+        return;
+      }
+
+      running = true;
+      setDisabled(true);
+
+      // start shaking
+      app.classList.add('shaking');
+      result.textContent = "กำลังเขย่า...";
+      hint.textContent = "กำลังเขย่า… รอสักครู่";
+
+      // shake duration (random feel)
+      const shakeMs = 1200 + Math.floor(Math.random() * 600);
+
+      // wait while shaking
+      await new Promise(r => setTimeout(r, shakeMs));
+
+      // pick number and drop stick
+      const n = rand1to12();
+      fallStick.dataset.no = n;
+
+      // stop shaking right before drop (feels nicer)
+      app.classList.remove('shaking');
+
+      // trigger drop animation
+      fallStick.classList.remove('drop','drop-bounce');
+      void fallStick.offsetWidth; // reflow to restart animation
+      fallStick.classList.add('drop');
+
+      // update text near the end
+      setTimeout(() => {
+        result.textContent = "เลขที่ได้: " + n;
+        hint.textContent = "ถ้าต้องการสุ่มใหม่ ให้กดรีเซ็ต";
+      }, 820);
+
+      // little bounce once finished
+      setTimeout(() => {
+        fallStick.classList.remove('drop');
+        fallStick.classList.add('drop-bounce');
+      }, 1080);
+
+      hasDropped = true;
+      running = false;
+      setDisabled(false);
+    }
+
+    btnShake.addEventListener('click', shakeAndDrop);
+    btnReset.addEventListener('click', reset);
+
+    // initial
+    reset();
+  </script>
+</body>
+</html>
